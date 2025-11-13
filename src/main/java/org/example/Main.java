@@ -7,24 +7,23 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
 
-
-        //spotify
-        //necesitamos registrar N canciones en la base de datos
-        //de spotify, cada cancion debe tener:
-
-        //id
-        //nombre
-        //artista
-        //duracion
-        //genero
-        //año de lanzamiento
-        // clasificacion edad
-
         // NECESIDADES (Intentar no pasarme de 50 lineas de codigo)
         Scanner pedirDato = new Scanner(System.in);
         ArrayList<HashMap< String, Object >> canciones = new ArrayList<>();
-        HashMap<String,Object> cancion = new HashMap<>();
-        while(true){
+
+        String decision= "entrar";
+
+        while(!decision.equals("salir")){
+
+            System.out.print("Digita SALIR si quieres terminar de lo contrario digita cualquier cosar: ");
+            decision= pedirDato.nextLine();
+            System.out.println("digitaste " + decision);
+
+            if (decision.equals("salir")){
+                break;
+            }
+            //llenando o cargando el diccionario
+            HashMap<String,Object> cancion = new HashMap<>();
 
             System.out.print("Digita el nombre de la canción: ");
             cancion.put("nombre", pedirDato.nextLine());
@@ -49,8 +48,12 @@ public class Main {
 
             pedirDato.nextLine();
 
+            // se carga lista
+            canciones.add(cancion);
+            System.out.println("cancion agregada a la lista con exito");
 
-
+            //mostrando la lista
+            System.out.println(canciones);
 
 
         }
